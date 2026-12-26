@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 204" width="424" height="204">
+<rect width="424" height="204" fill="#f4f1fd"/>
+<defs><pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M0 33V0H33" stroke="#7f68bf" stroke-width="1" opacity=".085" fill="none"/></pattern>
+<linearGradient id="tone" x1="0" x2="1"><stop stop-color="#a68dea"/><stop offset="1" stop-color="#7350d0"/></linearGradient></defs>
+<!-- Top six input fields by random forest importance. Values grouped over encoded levels from results/tables/rf_feature_importance.csv. -->
+<rect width="424" height="204" fill="url(#grid)"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#4b4070">
+<text text-anchor="end" x="99" y="39.5">Response</text>
+<path stroke="#d9d1ed" stroke-dasharray="2 3" d="M115 35H381"/>
+<rect x="115" y="30.6" width="254.7" height="8.8" rx="4.4" fill="url(#tone)" opacity="1.00"/><circle cx="369.7" cy="35" r="5.25" fill="#eb7146" stroke="#fff" stroke-width="1.75"/>
+<text text-anchor="end" x="99" y="66.5">Risk</text>
+<path stroke="#d9d1ed" stroke-dasharray="2 3" d="M115 62H381"/>
+<rect x="115" y="57.6" width="80.2" height="8.8" rx="4.4" fill="url(#tone)" opacity="0.94"/><circle cx="195.2" cy="62" r="5.25" fill="#6848b5" stroke="#fff" stroke-width="1.75"/>
+<text text-anchor="end" x="99" y="93.5">N stage</text>
+<path stroke="#d9d1ed" stroke-dasharray="2 3" d="M115 89H381"/>
+<rect x="115" y="84.6" width="72.4" height="8.8" rx="4.4" fill="url(#tone)" opacity="0.88"/><circle cx="187.4" cy="89" r="5.25" fill="#6848b5" stroke="#fff" stroke-width="1.75"/>
+<text text-anchor="end" x="99" y="120.5">Adenopathy</text>
+<path stroke="#d9d1ed" stroke-dasharray="2 3" d="M115 116H381"/>
+<rect x="115" y="111.6" width="44.4" height="8.8" rx="4.4" fill="url(#tone)" opacity="0.82"/><circle cx="159.4" cy="116" r="5.25" fill="#6848b5" stroke="#fff" stroke-width="1.75"/>
+<text text-anchor="end" x="99" y="147.5">Focality</text>
+<path stroke="#d9d1ed" stroke-dasharray="2 3" d="M115 143H381"/>
+<rect x="115" y="138.6" width="38.1" height="8.8" rx="4.4" fill="url(#tone)" opacity="0.76"/><circle cx="153.1" cy="143" r="5.25" fill="#6848b5" stroke="#fff" stroke-width="1.75"/>
+<text text-anchor="end" x="99" y="174.5">T stage</text>
+<path stroke="#d9d1ed" stroke-dasharray="2 3" d="M115 170H381"/>
+<rect x="115" y="165.6" width="27.2" height="8.8" rx="4.4" fill="url(#tone)" opacity="0.70"/><circle cx="142.2" cy="170" r="5.25" fill="#6848b5" stroke="#fff" stroke-width="1.75"/>
+</g>
+</svg>
