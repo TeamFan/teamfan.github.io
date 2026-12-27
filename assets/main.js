@@ -82,7 +82,7 @@
     const link=$('.address a');
     copy(link.textContent,link,$('.address .copy-status'));
   });
-  // Study cards and citation windows use the browser's native focus handling.
+  // Study cards use the browser's native focus handling.
   document.querySelectorAll('dialog').forEach(box=>{
     box.addEventListener('click',e=>{
       const rect=box.getBoundingClientRect();
@@ -143,18 +143,5 @@
       selected='all';search.value='';filter();rememberFilter();search.focus();
     });
     filter();
-  }
-  const dialog=$('#cite-dialog');
-  if(dialog){
-    const text=$('#citation');
-    document.querySelectorAll('.cite').forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        text.textContent=$('template',btn.closest('article')).content.textContent.trim();
-        $('.copy-status',dialog).textContent='';
-        dialog.showModal();
-      });
-    });
-    $('#close-cite').addEventListener('click',()=>dialog.close());
-    $('#copy-cite').addEventListener('click',()=>copy(text.textContent,text,$('.copy-status',dialog)));
   }
 })();
