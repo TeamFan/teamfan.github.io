@@ -21,14 +21,14 @@
   <script>
     document.documentElement.classList.add('js');
     try {
-      document.documentElement.dataset.theme=localStorage.getItem('xy-theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const preference=localStorage.getItem('xy-theme');
+      if(preference==='dark'||preference==='light')document.documentElement.dataset.theme=preference;
     } catch (_) {}
+    if (!document.documentElement.dataset.theme)
+      document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   </script>
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/main.js"></script>
-
-
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,6 +42,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="utilities">
+        <a class="icon-button find-work" href="#search" title="Search research (/)" aria-label="Search research" aria-keyshortcuts="/"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.8 15.8 5 5"/></svg></a>
         <button id="theme" class="icon-button" aria-label="Switch to dark theme"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14a8.75 8.75 0 0 1-10.6-10.6A8.8 8.8 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
         <button id="nav-toggle" class="icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" class="icon hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M3 16.5h18"/></svg><svg aria-hidden="true" class="icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
       </div>
@@ -51,11 +52,12 @@
     <div class="archive-lead">
       <div>
         <h1>Research archive</h1>
-        <p>Theses, technical studies and projects in mathematics and computing.</p>
+        <p>Theses, independent studies and course projects, with reports and code.</p>
       </div>
       <label class="search-box">
-        <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-        <input type="search" id="search" placeholder="Search by topic or author" aria-label="Search by title, topic, year or author" autocomplete="off" spellcheck="false">
+        <svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.8 15.8 5 5"/></svg>
+        <input type="search" id="search" placeholder="Search topics, authors or years" aria-label="Search by title, topic, year or author" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
       </label>
     </div>
     <div class="search-tools">
@@ -65,257 +67,309 @@
         <button type="button" data-filter="learning" aria-pressed="false"><span class="wide-name">Machine learning &amp; AI</span><span class="compact-name">ML &amp; AI</span></button>
         <button type="button" data-filter="decisions" aria-pressed="false"><span class="wide-name">Decisions under uncertainty</span><span class="compact-name">Decisions</span></button>
       </div>
-      <span id="count" role="status" aria-live="polite">20 works</span>
+      <div class="arrange">
+        <span id="count" role="status" aria-live="polite">20 works</span>
+        <label class="select-box">
+          <select id="kind" aria-label="Filter by type of work">
+            <option value="all">All types</option>
+            <option value="study">Theses &amp; studies</option>
+            <option value="course">Coursework</option>
+            <option value="modeling">Modeling</option>
+          </select>
+          <svg class="icon chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <button id="compact" class="icon-button" type="button" aria-pressed="false" aria-label="Compact view" title="Compact view"><svg class="icon compact" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16M4 9.5h16M4 14.5h16M4 19.5h16"/></svg><svg class="icon detailed" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 9h10M4 15h16M4 19h10"/></svg></button>
+      </div>
     </div>
     <div class="works">
-      <article id="sdg" class="archive-item" data-topics="optimization" data-terms="stationarity proximal weakly convex kkt certificates nonconvex duality">
-        <div class="when">2026</div>
+      <article id="sdg" class="archive-item" data-kind="study" data-topics="optimization" data-terms="stationarity proximal weakly convex kkt certificates nonconvex duality">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="sdg" title="Copy link to this work" aria-label="Copy link to Smoothed duality gaps beyond convexity"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Master’s thesis<span>·</span><span>Télécom Paris · Supervised by Olivier&nbsp;Fercoq</span></div>
           <h2><a href="https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf">Smoothed duality gaps beyond convexity</a></h2>
-          <p>I characterized when a zero smoothed duality gap identifies a KKT pair. On a seven-dimensional box benchmark, the gap search recovered all 27 catalogued KKT points across 256 starts.</p>
+          <p>I characterized when a zero smoothed duality gap identifies a KKT pair. On a seven-dimensional box benchmark, the gap search recovered all 27 catalogued KKT points across 256 starts. <a href="index.html#study-optimization" class="findings">View results <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Smoothed duality gaps beyond convexity">
           <a href="https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Thesis</a>
           <a href="https://github.com/TeamFan/internship-smoothed-duality-gap"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="splitting" class="archive-item" data-topics="optimization" data-terms="DRS Douglas Rachford algorithms">
-        <div class="when">2026</div>
+      <article id="splitting" class="archive-item" data-kind="study" data-topics="optimization" data-terms="DRS Douglas Rachford algorithms">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="splitting" title="Copy link to this work" aria-label="Copy link to Accelerated proximal splitting for linearly constrained weakly convex optimization"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Unpublished research report<span>·</span><span>Télécom Paris · Supervised by Olivier&nbsp;Fercoq</span></div>
           <h2>Accelerated proximal splitting for linearly constrained weakly convex optimization</h2>
           <p>I studied how positive curvature on the feasible subspace makes it possible to accelerate proximal splitting and compute stopping criteria for separable problems.</p>
         </div>
-
+        <div class="work-links" role="group" aria-label="Accelerated proximal splitting for linearly constrained weakly convex optimization"><a href="mailto:louang.620@gmail.com?subject=Accelerated%20proximal%20splitting"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.5"/><path d="m3.4 6 7.4 5.6q1.2.9 2.4 0L20.6 6"/></svg> Discuss</a></div>
       </article>
-      <article id="carbon" class="archive-item" data-topics="decisions" data-terms="machine learning time series AI conformal optimization energy uncertainty operations research carbon-aware scheduling">
-        <div class="when">2026</div>
+      <article id="carbon" class="archive-item" data-kind="study" data-topics="decisions" data-terms="machine learning time series AI conformal optimization energy uncertainty operations research carbon-aware scheduling">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="carbon" title="Copy link to this work" aria-label="Copy link to Probabilistic forecasting of Danish grid carbon intensity and its value for flexible data-center load"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Independent technical study</div>
           <h2><a href="https://teamfan.github.io/dk-carbon-intensity-forecasting/danish-carbon-intensity.pdf">Probabilistic forecasting of Danish grid carbon intensity and its value for flexible data-center load</a></h2>
-          <p>I tested how forecasts for two Danish power zones affect where and when computing jobs run. In a 30-site simulation, pooling site limits left 7.6–7.9% of scheduled energy undeliverable. A network flow model respected each site’s operating window.</p>
+          <p>I studied how to schedule computing jobs under uncertain grid forecasts. At 30 sites, a network flow model met operating limits that a pooled schedule missed. In a separate 100-site simulation, transferring jobs cut average carbon cost by 4.7%. <a href="index.html#study-decisions" class="findings">View results <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Probabilistic forecasting of Danish grid carbon intensity and its value for flexible data-center load">
           <a href="https://teamfan.github.io/dk-carbon-intensity-forecasting/danish-carbon-intensity.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/dk-carbon-intensity-forecasting"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="bandits" class="archive-item" data-topics="learning" data-terms="AI online learning UCB decision sequential">
-        <div class="when">2026</div>
+      <article id="bandits" class="archive-item" data-kind="study" data-topics="learning" data-terms="AI online learning UCB decision sequential">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="bandits" title="Copy link to this work" aria-label="Copy link to Two-armed stochastic bandits with change points and noisy observations"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Technical study<span>·</span><span>Pratik Gajane (instructor)</span></div>
           <h2><a href="https://teamfan.github.io/two-armed-bandits-change-points/bandits-with-change-points.pdf">Two-armed stochastic bandits with change points and noisy observations</a></h2>
           <p>I compared ways to forget outdated observations when change times and affected arms are known. The experiments measure how noise changes the trade-off between exploration and regret.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Two-armed stochastic bandits with change points and noisy observations">
           <a href="https://teamfan.github.io/two-armed-bandits-change-points/bandits-with-change-points.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/two-armed-bandits-change-points"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="recurrence" class="archive-item" data-topics="learning" data-terms="explainable AI XAI machine learning interpretation feature importance random forest post-treatment interpretability">
-        <div class="when">2025</div>
+      <article id="recurrence" class="archive-item" data-kind="study" data-topics="learning" data-terms="explainable AI XAI machine learning interpretation feature importance random forest post-treatment interpretability">
+        <div class="when"><span>2025</span>
+          <button class="copy-link icon-button" type="button" data-anchor="recurrence" title="Copy link to this work" aria-label="Copy link to Factor analysis and prediction of thyroid cancer recurrence"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Bachelor’s thesis<span>·</span><span>Southwest Petroleum University · Supervised by Bin&nbsp;Zhou</span></div>
           <h2><a href="https://teamfan.github.io/thyroid-cancer-recurrence/thyroid-recurrence.pdf">Factor analysis and prediction of thyroid cancer recurrence</a></h2>
-          <p>What do 15 other variables add to recorded treatment response? I compared simple scores with machine learning models in a retrospective classification study of 383 records.</p>
+          <p>What do 15 other variables add to recorded treatment response? I compared simple scores with machine learning models in a retrospective classification study of 383 records. <a href="index.html#study-learning" class="findings">View results <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Factor analysis and prediction of thyroid cancer recurrence">
           <a href="https://teamfan.github.io/thyroid-cancer-recurrence/thyroid-recurrence.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Thesis</a>
           <a href="https://github.com/TeamFan/thyroid-cancer-recurrence"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="online" class="archive-item" data-topics="learning" data-terms="machine learning first order subgradient regret online learning algorithms">
-        <div class="when">2026</div>
+      <article id="online" class="archive-item" data-kind="course" data-topics="learning" data-terms="machine learning first order subgradient regret online learning algorithms">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="online" title="Copy link to this work" aria-label="Copy link to Weighted averaging and interpolated queries in convex optimization"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course report</div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/online-learning.pdf">Weighted averaging and interpolated queries in convex optimization</a></h2>
           <p>A regret bound links online updates to objective values for mirror descent, dual averaging and AdaGrad-Norm.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Weighted averaging and interpolated queries in convex optimization">
           <a href="https://teamfan.github.io/msc-optimization-projects/online-learning.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/05-online-learning"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="charging" class="archive-item" data-topics="decisions" data-terms="electric vehicle game theory energy scheduling">
-        <div class="when">2026</div>
+      <article id="charging" class="archive-item" data-kind="course" data-topics="decisions" data-terms="electric vehicle game theory energy scheduling">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="charging" title="Copy link to this work" aria-label="Copy link to Decentralized smart EV charging"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course report</div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/smart-charging.pdf">Decentralized smart EV charging</a></h2>
           <p>I compared decentralized charging with a centralized linear program, then checked how the ranking of schedules changed under a different model of electricity generation emissions.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Decentralized smart EV charging">
           <a href="https://teamfan.github.io/msc-optimization-projects/smart-charging.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/06-game-theory-smart-charging"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="kernels" class="archive-item" data-topics="learning" data-terms="machine learning AI differential privacy consensus networks">
-        <div class="when">2026</div>
+      <article id="kernels" class="archive-item" data-kind="course" data-topics="learning" data-terms="machine learning AI differential privacy consensus networks">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="kernels" title="Copy link to this work" aria-label="Copy link to Cooperative kernel regression"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project<span>·</span><span>Xiangyu Luo, Hamza Tarmadi and Léry Monnerat</span></div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/cooperative-kernel-regression.pdf">Cooperative kernel regression</a></h2>
           <p>We compared how clients exchange information in distributed optimization and federated learning, including experiments with noisy messages.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Cooperative kernel regression">
           <a href="https://teamfan.github.io/msc-optimization-projects/cooperative-kernel-regression.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/03-cooperative-optimization-learning/coding-project"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="cma" class="archive-item" data-topics="optimization" data-terms="derivative free optimization black box evolutionary search">
-        <div class="when">2026</div>
+      <article id="cma" class="archive-item" data-kind="course" data-topics="optimization" data-terms="derivative free optimization black box evolutionary search">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="cma" title="Copy link to this work" aria-label="Copy link to Augmented Lagrangian constraint handling in CMA-ES"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project<span>·</span><span>Fangdu Ren, Tanguy Villain and Xiangyu Luo</span></div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/al-cma-es.pdf">Augmented Lagrangian constraint handling in CMA-ES</a></h2>
           <p>I implemented the augmented Lagrangian algorithm and a surrogate-assisted variant. We tested how different constraint treatments affect feasibility and evaluation cost.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Augmented Lagrangian constraint handling in CMA-ES">
           <a href="https://teamfan.github.io/msc-optimization-projects/al-cma-es.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/02-derivative-free-optimization"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="mnist" class="archive-item" data-topics="learning" data-terms="machine learning AI pytorch sgd adagrad">
-        <div class="when">2026</div>
+      <article id="mnist" class="archive-item" data-kind="course" data-topics="learning" data-terms="machine learning AI pytorch sgd adagrad">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="mnist" title="Copy link to this work" aria-label="Copy link to Stochastic optimization in PyTorch for handwritten digit classification"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project<span>·</span><span>Xiangyu Luo, Fangdu Ren and Hongyi Yuan</span></div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/mnist-optimization.pdf">Stochastic optimization in PyTorch for handwritten digit classification</a></h2>
           <p>We compared three optimizers for multinomial logistic regression on MNIST. I studied Adam using a two-stage hyperparameter search and validation-based early stopping.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Stochastic optimization in PyTorch for handwritten digit classification">
           <a href="https://teamfan.github.io/msc-optimization-projects/mnist-optimization.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/04-stochastic-optimization"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="saddles" class="archive-item" data-topics="optimization" data-terms="SOS KKT algebraic geometry">
-        <div class="when">2026</div>
+      <article id="saddles" class="archive-item" data-kind="course" data-topics="optimization" data-terms="SOS KKT algebraic geometry">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="saddles" title="Copy link to this work" aria-label="Copy link to Saddle points of polynomials"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course paper review</div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/polynomial-saddles.pdf">Saddle points of polynomials</a></h2>
           <p>A candidate saddle point must survive a global check for each player. I studied a method based on moment relaxations and illustrated it on polynomial games.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Saddle points of polynomials">
           <a href="https://teamfan.github.io/msc-optimization-projects/polynomial-saddles.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/08-polynomial-saddle-points"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="depth" class="archive-item" data-topics="optimization" data-terms="first-order numerical analysis">
-        <div class="when">2026</div>
+      <article id="depth" class="archive-item" data-kind="course" data-topics="optimization" data-terms="first-order numerical analysis">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="depth" title="Copy link to this work" aria-label="Copy link to Gradient methods for quadratic programs at fixed arithmetic depth"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course paper review<span>·</span><span>Xiangyu Luo, Hamza Tarmadi and Léry Monnerat</span></div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/quadratic-gradient-methods.pdf">Gradient methods for quadratic programs at fixed arithmetic depth</a></h2>
           <p>We compared gradient descent and acceleration under a simulated arithmetic error model, including a kernel regression example.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Gradient methods for quadratic programs at fixed arithmetic depth">
           <a href="https://teamfan.github.io/msc-optimization-projects/quadratic-gradient-methods.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/03-cooperative-optimization-learning/paper-review"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="geometry" class="archive-item" data-topics="optimization" data-terms="PGMO geometry probability">
-        <div class="when">2026</div>
+      <article id="geometry" class="archive-item" data-kind="course" data-topics="optimization" data-terms="PGMO geometry probability">
+        <div class="when"><span>2026</span>
+          <button class="copy-link icon-button" type="button" data-anchor="geometry" title="Copy link to this work" aria-label="Copy link to Isoperimetry and high-dimensional convex geometry"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course report</div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/convex-geometry.pdf">Isoperimetry and high-dimensional convex geometry</a></h2>
           <p>The report connects the thin-shell problem for isotropic random vectors with Bourgain’s slicing problem and the KLS conjecture.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Isoperimetry and high-dimensional convex geometry">
           <a href="https://teamfan.github.io/msc-optimization-projects/convex-geometry.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/09-high-dimensional-convex-geometry"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="risk" class="archive-item" data-topics="decisions" data-terms="dynamic programming decision making uncertainty">
-        <div class="when">2025</div>
+      <article id="risk" class="archive-item" data-kind="course" data-topics="decisions" data-terms="dynamic programming decision making uncertainty">
+        <div class="when"><span>2025</span>
+          <button class="copy-link icon-button" type="button" data-anchor="risk" title="Copy link to this work" aria-label="Copy link to Risk-sensitive portfolio optimization in a Markov market"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project<span>·</span><span>Xiangyu Luo and Fangdu Ren</span></div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/risk-sensitive-portfolios.pdf">Risk-sensitive portfolio optimization in a Markov market</a></h2>
           <p>We solved an ergodic Bellman equation to study how risk preferences change portfolio allocations across market regimes.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Risk-sensitive portfolio optimization in a Markov market">
           <a href="https://teamfan.github.io/msc-optimization-projects/risk-sensitive-portfolios.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/07-dynamic-programming"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="routing" class="archive-item" data-topics="decisions" data-terms="integer programming cp-sat logistics scheduling">
-        <div class="when">2025</div>
+      <article id="routing" class="archive-item" data-kind="course" data-topics="decisions" data-terms="integer programming cp-sat logistics scheduling">
+        <div class="when"><span>2025</span>
+          <button class="copy-link icon-button" type="button" data-anchor="routing" title="Copy link to this work" aria-label="Copy link to Home-care nurse routing with flexible departure times"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project</div>
           <h2><a href="https://teamfan.github.io/msc-optimization-projects/home-care-routing.pdf">Home-care nurse routing with flexible departure times</a></h2>
           <p>I modeled home-care visits with time windows. For 20 patients and two nurses, I checked the optimality of a schedule with 848 minutes of total team working time using an exact subset recurrence.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Home-care nurse routing with flexible departure times">
           <a href="https://teamfan.github.io/msc-optimization-projects/home-care-routing.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/msc-optimization-projects/tree/main/01-operations-research"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="radon" class="archive-item" data-topics="optimization" data-terms="inverse problems total variation imaging scientific computing">
-        <div class="when">2024</div>
+      <article id="radon" class="archive-item" data-kind="course" data-topics="optimization" data-terms="inverse problems total variation imaging scientific computing">
+        <div class="when"><span>2024</span>
+          <button class="copy-link icon-button" type="button" data-anchor="radon" title="Copy link to this work" aria-label="Copy link to Sparse-view reconstruction from Radon projections"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project<span>·</span><span>Bin Zhou (instructor)</span></div>
           <h2><a href="https://teamfan.github.io/undergraduate-modeling-projects/radon-reconstruction.pdf">Sparse-view reconstruction from Radon projections</a></h2>
           <p>I compared reconstruction methods for sparse projection data and examined how angular sampling and detector geometry limit the detail that can be recovered.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Sparse-view reconstruction from Radon projections">
           <a href="https://teamfan.github.io/undergraduate-modeling-projects/radon-reconstruction.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/undergraduate-modeling-projects/tree/main/radon-reconstruction"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="pricing" class="archive-item" data-topics="decisions" data-terms="MPI scientific computing finance parallelization risk uncertainty">
-        <div class="when">2024</div>
+      <article id="pricing" class="archive-item" data-kind="course" data-topics="decisions" data-terms="MPI scientific computing finance parallelization risk uncertainty">
+        <div class="when"><span>2024</span>
+          <button class="copy-link icon-button" type="button" data-anchor="pricing" title="Copy link to this work" aria-label="Copy link to Parallel Monte Carlo and finite-difference pricing in the Black–Scholes model"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Course project</div>
           <h2><a href="https://teamfan.github.io/undergraduate-modeling-projects/mpi-option-pricing.pdf">Parallel Monte Carlo and finite-difference pricing in the Black–Scholes model</a></h2>
           <p>I compared numerical prices with analytical references and measured how parallel computation and variance reduction affect simulation cost.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Parallel Monte Carlo and finite-difference pricing in the Black–Scholes model">
           <a href="https://teamfan.github.io/undergraduate-modeling-projects/mpi-option-pricing.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/undergraduate-modeling-projects/tree/main/mpi-black-scholes"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="supply" class="archive-item" data-topics="decisions" data-terms="procurement uncertainty chance constraints operations research">
-        <div class="when">2023</div>
+      <article id="supply" class="archive-item" data-kind="modeling" data-topics="decisions" data-terms="procurement uncertainty chance constraints operations research">
+        <div class="when"><span>2023</span>
+          <button class="copy-link icon-button" type="button" data-anchor="supply" title="Copy link to this work" aria-label="Copy link to Ordering and carrier allocation with uncertain supply"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Modeling exercise<span>·</span><span>CUMCM 2021 · Problem C</span></div>
           <h2><a href="https://teamfan.github.io/undergraduate-modeling-projects/supplier-planning.pdf">Ordering and carrier allocation with uncertain supply</a></h2>
           <p>I studied how supplier choice, order size and carrier assignments affect the ability to keep two weeks of inventory throughout a 24-week planning horizon.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Ordering and carrier allocation with uncertain supply">
           <a href="https://teamfan.github.io/undergraduate-modeling-projects/supplier-planning.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/undergraduate-modeling-projects/tree/main/supplier-selection-planning"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="depot" class="archive-item" data-topics="decisions" data-terms="logistics operations research">
-        <div class="when">2023</div>
+      <article id="depot" class="archive-item" data-kind="modeling" data-topics="decisions" data-terms="logistics operations research">
+        <div class="when"><span>2023</span>
+          <button class="copy-link icon-button" type="button" data-anchor="depot" title="Copy link to this work" aria-label="Copy link to Medical-supply depot location and helicopter routing"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Team competition project<span>·</span><span>SWPU Modeling Contest, 2023 · Third prize</span></div>
           <h2><a href="https://teamfan.github.io/undergraduate-modeling-projects/medical-depot-routing.pdf">Medical-supply depot location and helicopter routing</a></h2>
           <p>We studied depot location and helicopter routes for medical deliveries. The analysis compares travel distance and time-dependent cargo losses.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Medical-supply depot location and helicopter routing">
           <a href="https://teamfan.github.io/undergraduate-modeling-projects/medical-depot-routing.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/undergraduate-modeling-projects/tree/main/medical-warehouse-location"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
-      <article id="glass" class="archive-item" data-topics="learning" data-terms="statistics machine learning classification">
-        <div class="when">2023</div>
+      <article id="glass" class="archive-item" data-kind="modeling" data-topics="learning" data-terms="statistics machine learning classification">
+        <div class="when"><span>2023</span>
+          <button class="copy-link icon-button" type="button" data-anchor="glass" title="Copy link to this work" aria-label="Copy link to Composition and classification of ancient glass artifacts"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
         <div class="work-info">
           <div class="label">Modeling exercise<span>·</span><span>CUMCM 2022 · Problem C</span></div>
           <h2><a href="https://teamfan.github.io/undergraduate-modeling-projects/ancient-glass.pdf">Composition and classification of ancient glass artifacts</a></h2>
           <p>I investigated how weathering affects chemical composition and tested classification with sampling sites from each artifact kept together.</p>
         </div>
-        <div class="work-links">
+        <div class="work-links" role="group" aria-label="Composition and classification of ancient glass artifacts">
           <a href="https://teamfan.github.io/undergraduate-modeling-projects/ancient-glass.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report</a>
           <a href="https://github.com/TeamFan/undergraduate-modeling-projects/tree/main/ancient-glass-composition"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
         </div>
       </article>
     </div>
     <div id="empty" hidden>
-      <p>No work matches this search.</p>
-      <button type="button" class="text-link" id="reset">Clear search and filters <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9.2 9.2 0 0 1 15.85-5.2L21 8m0-5v5h-5M21 13a9.2 9.2 0 0 1-15.85 5.2L3 16m0 5v-5h5"/></svg></button>
+      <p>No work matches these filters.</p>
+      <button type="button" class="text-link" id="reset">Clear search and filters <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9.2 9.2 0 0 1 15.85-5.2L21 8m0-5v5h-5M21 13a9.2 9.2 0 0 1-15.85 5.2L3 16m0 5v-5h5"/></svg></button>
     </div>
   </main>
   <footer id="contact" class="wrap">
     <div class="contact">
       <div>
         <h2>Get in touch</h2>
-        <p>I welcome questions about my work and ideas for collaboration.</p>
+        <p>I’m happy to discuss a result, a question about the code, or a possible collaboration.</p>
       </div>
       <div class="address">
         <a href="mailto:louang.620@gmail.com">louang.620@gmail.com</a>
@@ -329,5 +383,6 @@
       <a href="#top">Back to top <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </div>
   </footer>
+  <div class="notice" role="status" aria-live="polite"></div>
 </body>
 </html>

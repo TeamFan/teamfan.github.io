@@ -21,9 +21,11 @@
   <script>
     document.documentElement.classList.add('js');
     try {
-      document.documentElement.dataset.theme=localStorage.getItem('xy-theme') ||
-        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const preference=localStorage.getItem('xy-theme');
+      if(preference==='dark'||preference==='light')document.documentElement.dataset.theme=preference;
     } catch (_) {}
+    if (!document.documentElement.dataset.theme)
+      document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   </script>
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/main.js"></script>
@@ -44,6 +46,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="utilities">
+        <a class="icon-button find-work" href="archive.html#search" title="Search research (/)" aria-label="Search research" aria-keyshortcuts="/"><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.8 15.8 5 5"/></svg></a>
         <button id="theme" class="icon-button" aria-label="Switch to dark theme"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14a8.75 8.75 0 0 1-10.6-10.6A8.8 8.8 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
         <button id="nav-toggle" class="icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" class="icon hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18M3 16.5h18"/></svg><svg aria-hidden="true" class="icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
       </div>
@@ -58,63 +61,86 @@
           </div>
           <h1 id="name">Xiangyu Luo <span lang="zh-Hans">罗翔宇</span></h1>
         </div>
-        <p>I study <strong>mathematical optimization</strong> and <strong>machine learning</strong>. My interests include <strong>explainable AI</strong> and how predictions guide decisions under uncertainty.</p>
-        <p>I earned my master’s in Mathematics and Applications at <a href="https://www.universite-paris-saclay.fr/en">Université&nbsp;Paris-Saclay</a>. I worked with <a href="https://perso.telecom-paristech.fr/ofercoq/">Olivier Fercoq</a> at <a href="https://www.telecom-paris.fr/en">Télécom&nbsp;Paris</a> on weakly convex optimization.</p>
-        <p class="personal">I love cooking and traveling. When I’m in a new city, I like to explore its museums and art galleries.</p>
+        <p class="lead">I study <strong>mathematical optimization</strong> and <strong>machine learning</strong>, with an interest in <strong>explainable AI</strong> and decisions under uncertainty.</p>
+        <p>I earned my MSc at <a href="https://www.universite-paris-saclay.fr/en">Université&nbsp;Paris-Saclay</a> and worked on weakly convex optimization with <a href="https://perso.telecom-paristech.fr/ofercoq/">Olivier&nbsp;Fercoq</a> at <a href="https://www.telecom-paris.fr/en">Télécom&nbsp;Paris</a>.</p>
+        <p class="personal">I love cooking and traveling. In a new city, I like to explore museums and art galleries.</p>
         <div class="profile-links">
-          <a href="mailto:louang.620@gmail.com"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.5"/><path d="m3.4 6 7.4 5.6q1.2.9 2.4 0L20.6 6"/></svg> Email</a>
-          <a href="https://github.com/TeamFan"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 20.8v-3c-3.2 1-4-1.2-4-1.2-.45-1.1-1.16-1.44-1.16-1.44M16 21v-3.45c0-1-.27-1.6-.78-2.04 2.53-.3 5.2-1.24 5.2-5.62a4.4 4.4 0 0 0-1.21-3.08 4.1 4.1 0 0 0-.12-3.14s-.95-.31-3.2 1.17a11.5 11.5 0 0 0-6 0C7.6 3.36 6.68 3.67 6.68 3.67a4.2 4.2 0 0 0-.12 3.14 4.48 4.48 0 0 0-1.22 3.08c0 4.37 2.67 5.35 5.2 5.62-.37.32-.78.97-.78 1.96V21"/></svg> GitHub</a>
+          <a class="primary" href="#research">Explore research <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+          <a href="mailto:louang.620@gmail.com"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.5"/><path d="m3.4 6 7.4 5.6q1.2.9 2.4 0L20.6 6"/></svg> Email</a>
+          <a href="https://github.com/TeamFan"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 20.8v-3c-3.2 1-4-1.2-4-1.2-.45-1.1-1.16-1.44-1.16-1.44M16 21v-3.45c0-1-.27-1.6-.78-2.04 2.53-.3 5.2-1.24 5.2-5.62a4.4 4.4 0 0 0-1.21-3.08 4.1 4.1 0 0 0-.12-3.14s-.95-.31-3.2 1.17a11.5 11.5 0 0 0-6 0C7.6 3.36 6.68 3.67 6.68 3.67a4.2 4.2 0 0 0-.12 3.14 4.48 4.48 0 0 0-1.22 3.08c0 4.37 2.67 5.35 5.2 5.62-.37.32-.78.97-.78 1.96V21"/></svg> GitHub</a>
         </div>
       </div>
-      <figure class="landscape">
-        <canvas id="surface" width="660" height="380" role="img" aria-label="A blue wireframe surface with an orange gradient descent path from a hillside into a local minimum.">Gradient descent on a nonconvex surface.</canvas>
-        <noscript><img src="assets/surface.png" alt="Gradient descent on a nonconvex surface"></noscript>
+      <figure class="landscape" aria-label="Interactive gradient descent">
+        <div class="plot">
+          <button id="place-start" type="button" aria-label="Set a starting point. Use the arrow keys to move it, or Enter to try another." aria-describedby="point-help">
+            <canvas id="surface" width="660" height="380" aria-hidden="true"></canvas>
+          </button>
+          <img class="fallback" src="assets/surface.png" width="660" height="380" alt="A gradient descent path on a nonconvex surface." loading="lazy">
+          <span id="point-help"><svg class="icon target" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.25"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> <span>Pick a starting point</span></span>
+        </div>
         <figcaption>
-          <span>Gradient descent</span>
-          <button type="button" id="new-path" aria-label="Run gradient descent from another starting point"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9.2 9.2 0 0 1 15.85-5.2L21 8m0-5v5h-5M21 13a9.2 9.2 0 0 1-15.85 5.2L3 16m0 5v-5h5"/></svg> New start</button>
+          <span class="plot-title">Gradient descent</span>
+          <span id="iteration" aria-hidden="true"></span>
+          <span class="plot-actions">
+            <span class="switch views" role="group" aria-label="View the same path in 3D or 2D">
+              <button data-view="surface" type="button" aria-pressed="true" aria-label="3D surface">3D</button>
+              <button data-view="contour" type="button" aria-pressed="false" aria-label="2D contours">2D</button>
+            </span>
+            <button type="button" id="new-path" aria-label="Run gradient descent from another starting point"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9.2 9.2 0 0 1 15.85-5.2L21 8m0-5v5h-5M21 13a9.2 9.2 0 0 1-15.85 5.2L3 16m0 5v-5h5"/></svg> New start</button>
+          </span>
+          <span id="path-result" class="sr-only" role="status"></span>
         </figcaption>
       </figure>
     </section>
     <section id="research" aria-labelledby="works">
       <div class="section-head">
         <h2 id="works">Research interests</h2>
-        <a href="archive.html" class="text-link">View archive <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7M3 12h13" transform="translate(1.75)"/></svg></a>
+        <a href="archive.html" class="text-link">All work <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="features">
         <article class="feature" id="optimization">
           <div class="cover">
             <img src="assets/contours.svg" width="424" height="204" alt="Illustration of the level curves of a nonconvex function with two minima.">
-            <button class="expand" type="button" aria-label="View study on Smoothed duality gaps beyond convexity" aria-haspopup="dialog" aria-controls="study-optimization"><span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></button>
+            <button class="expand" type="button" aria-label="View study on Mathematical optimization" aria-haspopup="dialog" aria-controls="study-optimization">
+              <span><span class="expand-label">View study</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span>
+            </button>
           </div>
-          <h3><a href="archive.html?area=optimization">Mathematical optimization <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7M3 12h13" transform="translate(1.75)"/></svg></a></h3>
-          <p>I study first-order methods for nonconvex problems. When an algorithm stops, what can we certify about the point it found?</p>
+          <h3><a href="archive.html?area=optimization" title="Browse Mathematical optimization">Mathematical optimization <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></h3>
+          <p>I study first-order methods for nonconvex problems. What can an algorithm certify when it stops?</p>
           <div class="example">
-            <div class="label">Master’s thesis<span aria-hidden="true">·</span>2026</div>
+            <div class="label">Master’s thesis <span aria-hidden="true">·</span> 2026</div>
             <a class="report-link" href="https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf" title="Smoothed duality gaps beyond convexity">Smoothed duality gaps beyond <span class="keep">convexity <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></span></a>
+            <a class="code-link icon-button" href="https://github.com/TeamFan/internship-smoothed-duality-gap" aria-label="Code for Mathematical optimization" title="View code on GitHub"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></a>
           </div>
         </article>
         <article class="feature" id="learning">
           <div class="cover">
             <img src="assets/importance.svg" width="424" height="204" alt="The six largest grouped feature importances in my random forest model. Treatment response accounts for 45.5% of the total.">
-            <button class="expand" type="button" aria-label="View study on Predicting thyroid cancer recurrence" aria-haspopup="dialog" aria-controls="study-learning"><span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></button>
+            <button class="expand" type="button" aria-label="View study on Machine learning &amp; AI" aria-haspopup="dialog" aria-controls="study-learning">
+              <span><span class="expand-label">View study</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span>
+            </button>
           </div>
-          <h3><a href="archive.html?area=learning">Machine learning &amp; AI <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7M3 12h13" transform="translate(1.75)"/></svg></a></h3>
-          <p>I’m interested in online learning and explainable AI. Which inputs matter most, and how well can a simpler model perform?</p>
+          <h3><a href="archive.html?area=learning" title="Browse Machine learning &amp; AI">Machine learning &amp; AI <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></h3>
+          <p>I’m interested in online learning and explainable AI. When does a simpler model work just as well?</p>
           <div class="example">
-            <div class="label">Bachelor’s thesis<span aria-hidden="true">·</span>2025</div>
+            <div class="label">Bachelor’s thesis <span aria-hidden="true">·</span> 2025</div>
             <a class="report-link" href="https://teamfan.github.io/thyroid-cancer-recurrence/thyroid-recurrence.pdf" title="Factor analysis and prediction of thyroid cancer recurrence">Predicting thyroid cancer <span class="keep">recurrence <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></span></a>
+            <a class="code-link icon-button" href="https://github.com/TeamFan/thyroid-cancer-recurrence" aria-label="Code for Machine learning &amp; AI" title="View code on GitHub"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></a>
           </div>
         </article>
         <article class="feature" id="decisions">
           <div class="cover">
             <img src="assets/energy.svg" width="424" height="204" alt="Simulated carbon cost of scheduling computing jobs across two Danish power zones. The darker line averages seven observations.">
-            <button class="expand" type="button" aria-label="View study on Carbon-aware data center scheduling" aria-haspopup="dialog" aria-controls="study-decisions"><span><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span></button>
+            <button class="expand" type="button" aria-label="View study on Decisions under uncertainty" aria-haspopup="dialog" aria-controls="study-decisions">
+              <span><span class="expand-label">View study</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></svg></span>
+            </button>
           </div>
-          <h3><a href="archive.html?area=decisions">Decisions under uncertainty <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7M3 12h13" transform="translate(1.75)"/></svg></a></h3>
-          <p>I use operations research and game theory to study energy and logistics. When does a better forecast lead to a better schedule?</p>
+          <h3><a href="archive.html?area=decisions" title="Browse Decisions under uncertainty">Decisions under uncertainty <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></h3>
+          <p>I use operations research and game theory to ask when better forecasts lead to better schedules.</p>
           <div class="example">
-            <div class="label">Independent technical study<span aria-hidden="true">·</span>2026</div>
+            <div class="label">Independent study <span aria-hidden="true">·</span> 2026</div>
             <a class="report-link" href="https://teamfan.github.io/dk-carbon-intensity-forecasting/danish-carbon-intensity.pdf" title="Probabilistic forecasting of Danish grid carbon intensity and its value for flexible data-center load">Carbon-aware data center <span class="keep">scheduling <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></span></a>
+            <a class="code-link icon-button" href="https://github.com/TeamFan/dk-carbon-intensity-forecasting" aria-label="Code for Decisions under uncertainty" title="View code on GitHub"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg></a>
           </div>
         </article>
       </div>
@@ -128,72 +154,146 @@
         </ol>
     </section>
   </main>
-  <dialog class="study" id="study-optimization" aria-labelledby="optimization-question">
+  <dialog class="study" id="study-optimization" aria-labelledby="optimization-question" data-title="Smoothed duality gaps beyond convexity">
     <div class="dialog-head">
       <span class="label">Master’s thesis <span aria-hidden="true">·</span> 2026</span>
-      <button type="button" class="icon-button close-study" aria-label="Close study" autofocus><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button class="icon-button copy-link" type="button" data-anchor="study-optimization" title="Copy link to this result" aria-label="Copy link to this result"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+      <button type="button" class="icon-button close-study" aria-label="Close study" autofocus><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-    <h2 id="optimization-question">What does a zero smoothed duality gap tell us?</h2>
-    <figure>
-        <dl class="mini-chart">
-          <div><dt>Smoothed gap</dt><dd><span class="track"><span style="width:100%"></span></span>27</dd></div>
-          <div><dt>Proximal residual</dt><dd><span class="track"><span style="width:37.04%"></span></span>10</dd></div>
-          <div><dt>KKT residual</dt><dd><span class="track"><span style="width:59.26%"></span></span>16</dd></div>
-        </dl>
-        <figcaption>Distinct KKT points found on a seven-dimensional box benchmark, out of 27 known points. Each method used 256 starting points.</figcaption>
-    </figure>
-    <p>For weakly convex objectives with affine equalities, I showed that the gap vanishes exactly at KKT pairs when primal smoothing exceeds the weak-convexity modulus and dual smoothing is positive. A stationary point can still be far from a global minimum.</p>
+    <div class="study-body">
+      <h2 id="optimization-question">What can a zero smoothed duality gap certify?</h2>
+      <p>For weakly convex objectives with affine equalities, I showed that the gap vanishes exactly at KKT pairs when primal smoothing exceeds the weak-convexity modulus and dual smoothing is positive.</p>
+      <div class="comparison">
+        <div role="group" class="switch" aria-label="Compare results">
+          <button type="button" data-exhibit="0" aria-controls="optimization-result-0" aria-pressed="true">Box constraints</button>
+          <button type="button" data-exhibit="1" aria-controls="optimization-result-1" aria-pressed="false">Affine constraints</button>
+        </div>
+        <figure id="optimization-result-0" data-label="Box constraints" data-result="">
+            <dl class="mini-chart points">
+              <div><dt>Smoothed gap</dt><dd><span class="track"><span style="width:100%"></span></span>27<small>/27</small></dd></div>
+              <div><dt>Proximal residual</dt><dd><span class="track"><span style="width:37.04%"></span></span>10<small>/27</small></dd></div>
+              <div><dt>KKT residual</dt><dd><span class="track"><span style="width:59.26%"></span></span>16<small>/27</small></dd></div>
+            </dl>
+            <figcaption>Distinct KKT points recovered out of 27 known points on a seven-dimensional box problem. Each method used 256 starting points. <a class="source-file" href="https://github.com/TeamFan/internship-smoothed-duality-gap/blob/main/experiments/results/tables/branch_recovery_summary.csv">Figure data <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></figcaption>
+        </figure>
+        <figure id="optimization-result-1" data-label="Affine constraints" data-result="affine" hidden>
+            <dl class="mini-chart points">
+              <div><dt>Smoothed gap</dt><dd><span class="track"><span style="width:100%"></span></span>15<small>/15</small></dd></div>
+              <div><dt>Proximal residual</dt><dd><span class="track"><span style="width:100%"></span></span>15<small>/15</small></dd></div>
+              <div><dt>KKT residual</dt><dd><span class="track"><span style="width:100%"></span></span>15<small>/15</small></dd></div>
+            </dl>
+            <figcaption>Distinct KKT points recovered out of 15 known points on the rank-one affine benchmark. Each method used 160 starting points. <a class="source-file" href="https://github.com/TeamFan/internship-smoothed-duality-gap/blob/main/experiments/results/tables/branch_recovery_summary.csv">Figure data <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></figcaption>
+        </figure>
+      </div>
+      <p>All three searches found every known KKT point on the affine benchmark. On the box problem, only the gap search recovered all 27. Stationarity alone does not guarantee a global minimum.</p>
+    </div>
     <div class="work-links">
-      <a href="https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Read the thesis</a>
-      <a href="https://github.com/TeamFan/internship-smoothed-duality-gap"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> View code</a>
+      <a href="https://teamfan.github.io/internship-smoothed-duality-gap/smoothed-duality-gaps.pdf" title="Smoothed duality gaps beyond convexity"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Thesis PDF</a>
+      <a href="https://github.com/TeamFan/internship-smoothed-duality-gap"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
+      <a class="discuss" href="mailto:louang.620@gmail.com?subject=Smoothed%20duality%20gaps%20beyond%20convexity" title="Email me about this work" aria-label="Email me about Smoothed duality gaps beyond convexity"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.5"/><path d="m3.4 6 7.4 5.6q1.2.9 2.4 0L20.6 6"/></svg> Discuss</a>
     </div>
   </dialog>
-  <dialog class="study" id="study-learning" aria-labelledby="learning-question">
+  <dialog class="study" id="study-learning" aria-labelledby="learning-question" data-title="Predicting thyroid cancer recurrence">
     <div class="dialog-head">
       <span class="label">Bachelor’s thesis <span aria-hidden="true">·</span> 2025</span>
-      <button type="button" class="icon-button close-study" aria-label="Close study" autofocus><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button class="icon-button copy-link" type="button" data-anchor="study-learning" title="Copy link to this result" aria-label="Copy link to this result"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+      <button type="button" class="icon-button close-study" aria-label="Close study" autofocus><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-    <h2 id="learning-question">How much does one predictor explain?</h2>
-    <figure>
-        <dl class="mini-chart">
-          <div><dt>Treatment response</dt><dd><span class="track"><span style="width:91%"></span></span>45.5%</dd></div>
+    <div class="study-body">
+      <h2 id="learning-question">What do 15 more predictors add?</h2>
+      <p>I compared two ways to predict thyroid cancer recurrence in a retrospective study. One used treatment response alone. The other used a random forest with all 16 inputs.</p>
+      <div class="comparison">
+        <div role="group" class="switch" aria-label="Compare results">
+          <button type="button" data-exhibit="0" aria-controls="learning-result-0" aria-pressed="true">Feature importance</button>
+          <button type="button" data-exhibit="1" aria-controls="learning-result-1" aria-pressed="false">Test results</button>
+        </div>
+        <figure id="learning-result-0" data-label="Feature importance" data-result="">
+            <dl class="mini-chart importance">
+          <div><dt>Treatment response</dt><dd><span class="track"><span style="width:90.95%"></span></span>45.5%</dd></div>
           <div><dt>Risk</dt><dd><span class="track"><span style="width:28.6%"></span></span>14.3%</dd></div>
           <div><dt>N stage</dt><dd><span class="track"><span style="width:25.8%"></span></span>12.9%</dd></div>
           <div><dt>Adenopathy</dt><dd><span class="track"><span style="width:15.8%"></span></span>7.9%</dd></div>
           <div><dt>Focality</dt><dd><span class="track"><span style="width:13.6%"></span></span>6.8%</dd></div>
           <div><dt>T stage</dt><dd><span class="track"><span style="width:9.8%"></span></span>4.9%</dd></div>
         </dl>
-        <figcaption>The six largest shares of random forest feature importance, summed over each field’s encoded categories. Importance measures how the model uses a field.</figcaption>
-    </figure>
-    <p>In a retrospective study of thyroid cancer recurrence, a score based on treatment response alone reached a test AUC of 0.9871. The 16-input random forest gained 0.0064 in AUC (paired 95% bootstrap interval −0.0078 to 0.0236).</p>
-    <p class="source">Data from S. Borzooei and A. Tarokhian (2023), <a href="https://doi.org/10.24432/C5632J">UCI</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+            <figcaption>The six most important inputs in the random forest, grouping each field’s encoded categories. These values describe how the model used the inputs. <a class="source-file" href="https://github.com/TeamFan/thyroid-cancer-recurrence/blob/main/results/tables/rf_feature_importance.csv">Figure data <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></figcaption>
+        </figure>
+        <figure id="learning-result-1" data-label="Test results" data-result="test-results" hidden>
+            <div class="mini-chart scores">
+              <table>
+                <thead><tr><th scope="col">Model</th><th scope="col">AUC ↑</th><th scope="col">Brier ↓</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Response alone</th><td>0.9871</td><td>0.0327</td></tr>
+                  <tr><th scope="row">Random forest, 7 inputs</th><td>0.9911</td><td>0.0562</td></tr>
+                  <tr><th scope="row">Random forest, 16 inputs</th><td>0.9936</td><td>0.0610</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Results on the same 96 held-out records. Higher AUC indicates better ranking. Lower Brier scores indicate smaller squared errors in predicted probabilities. <a class="source-file" href="https://github.com/TeamFan/thyroid-cancer-recurrence/blob/main/results/paired.json">Figure data <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></figcaption>
+        </figure>
+      </div>
+      <p>On the test set, the forest’s AUC was 0.0064 higher. The paired 95% bootstrap interval (−0.0078 to 0.0236) included zero. The simpler score had a lower Brier score.</p>
+      <p class="source">Data from S. Borzooei and A. Tarokhian (2023), <a href="https://doi.org/10.24432/C5632J">UCI</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    </div>
     <div class="work-links">
-      <a href="https://teamfan.github.io/thyroid-cancer-recurrence/thyroid-recurrence.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Read the thesis</a>
-      <a href="https://github.com/TeamFan/thyroid-cancer-recurrence"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> View code</a>
+      <a href="https://teamfan.github.io/thyroid-cancer-recurrence/thyroid-recurrence.pdf" title="Predicting thyroid cancer recurrence"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Thesis PDF</a>
+      <a href="https://github.com/TeamFan/thyroid-cancer-recurrence"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
+      <a class="discuss" href="mailto:louang.620@gmail.com?subject=Predicting%20thyroid%20cancer%20recurrence" title="Email me about this work" aria-label="Email me about Predicting thyroid cancer recurrence"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.5"/><path d="m3.4 6 7.4 5.6q1.2.9 2.4 0L20.6 6"/></svg> Discuss</a>
     </div>
   </dialog>
-  <dialog class="study" id="study-decisions" aria-labelledby="decisions-question">
+  <dialog class="study" id="study-decisions" aria-labelledby="decisions-question" data-title="Carbon-aware data center scheduling">
     <div class="dialog-head">
-      <span class="label">Independent technical study <span aria-hidden="true">·</span> 2026</span>
-      <button type="button" class="icon-button close-study" aria-label="Close study" autofocus><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <span class="label">Independent study <span aria-hidden="true">·</span> 2026</span>
+      <button class="icon-button copy-link" type="button" data-anchor="study-decisions" title="Copy link to this result" aria-label="Copy link to this result"><svg class="icon link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-6 2-2 2a3 3 0 0 0 4.25 4.25l2.05-2.05m3.7-4.2 2-2a3 3 0 0 0-4.25-4.25L11.7 7.8" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><svg class="icon tick" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+      <button type="button" class="icon-button close-study" aria-label="Close study" autofocus><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </div>
-    <h2 id="decisions-question">When should a computing job move between sites?</h2>
-    <figure>
-        <div class="mini-chart"><img src="assets/dispatch.svg" width="472" height="204" alt="Simulated daily carbon costs from January to July 2024. Daily values range from approximately 28 to 215 kg of CO₂ per MWh."></div>
-        <figcaption>Daily carbon cost in kg CO₂/MWh for the first 179 matched days of 2024. The darker line shows a moving average over seven observations.</figcaption>
-    </figure>
-    <p>I simulated 100 sites in two Danish power zones. Over 963 days, allowing transfers reduced mean carbon cost from 70.77 to 67.43 kg CO₂/MWh. On 167 days, moving jobs cost more than keeping them local.</p>
-    <p class="source">Based on grid data from <a href="https://www.energidataservice.dk/">Energinet</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <div class="study-body">
+      <h2 id="decisions-question">Can shifting jobs cut the carbon cost of computing?</h2>
+      <p>I simulated 100 sites across two Danish power zones. With the same forecasts, allowing jobs to move between zones cut average carbon cost by 4.7%, from 70.77 to 67.43 kg CO₂/MWh.</p>
+      <div class="comparison">
+        <div role="group" class="switch" aria-label="Compare results">
+          <button type="button" data-exhibit="0" aria-controls="decisions-result-0" aria-pressed="true">Mean savings</button>
+          <button type="button" data-exhibit="1" aria-controls="decisions-result-1" aria-pressed="false">Costlier days</button>
+        </div>
+        <figure id="decisions-result-0" data-label="Mean savings" data-result="">
+            <div class="mini-chart monthly" data-measure="savings">
+              <div class="data-line"><span class="month"></span><strong class="value"></strong></div>
+              <div class="spark">
+                <div class="columns" aria-hidden="true"></div>
+                <input class="pick-month" type="range" min="0" max="32" value="27" step="1" aria-label="Choose a month for mean savings">
+              </div>
+              <div class="years" aria-hidden="true"><span>2024</span><span>2025</span><span>2026</span></div>
+            </div>
+            <figcaption>Monthly mean savings in kg CO₂/MWh, calculated as local cost minus the cost with transfers. <a class="source-file" href="https://github.com/TeamFan/dk-carbon-intensity-forecasting/blob/main/results/dispatch.csv">Figure data <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></figcaption>
+        </figure>
+        <figure id="decisions-result-1" data-label="Costlier days" data-result="costlier-days" hidden>
+            <div class="mini-chart monthly" data-measure="losses">
+              <div class="data-line"><span class="month"></span><strong class="value"></strong></div>
+              <div class="spark">
+                <div class="columns" aria-hidden="true"></div>
+                <input class="pick-month" type="range" min="0" max="32" value="31" step="1" aria-label="Choose a month for costlier days">
+              </div>
+              <div class="years" aria-hidden="true"><span>2024</span><span>2025</span><span>2026</span></div>
+            </div>
+            <figcaption>Share of matched days in each month when transfers cost more than local execution. <a class="source-file" href="https://github.com/TeamFan/dk-carbon-intensity-forecasting/blob/main/results/dispatch.csv">Figure data <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M7 6h11v11"/></svg></a></figcaption>
+        </figure>
+      </div>
+      <p>Transfers raised costs on 167 of 963 matched days. The simulation used average grid intensity and charged 5 kg CO₂ per transfer.</p>
+      <p class="source">Based on grid data from <a href="https://www.energidataservice.dk/">Energinet</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    </div>
     <div class="work-links">
-      <a href="https://teamfan.github.io/dk-carbon-intensity-forecasting/danish-carbon-intensity.pdf"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Read the report</a>
-      <a href="https://github.com/TeamFan/dk-carbon-intensity-forecasting"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> View code</a>
+      <a href="https://teamfan.github.io/dk-carbon-intensity-forecasting/danish-carbon-intensity.pdf" title="Carbon-aware data center scheduling"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10c0 1.2-1 2.5-2.25 2.5H6.25C5 21.5 4 20.3 4 19V5c0-1.25 1-2.5 2.25-2.5H14z"/><path d="M13.7 2.7V9h6.1M8 13h8m-8 4h5"/></svg> Report PDF</a>
+      <a href="https://github.com/TeamFan/dk-carbon-intensity-forecasting"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Code</a>
+      <a class="discuss" href="mailto:louang.620@gmail.com?subject=Carbon-aware%20data%20center%20scheduling" title="Email me about this work" aria-label="Email me about Carbon-aware data center scheduling"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.5"/><path d="m3.4 6 7.4 5.6q1.2.9 2.4 0L20.6 6"/></svg> Discuss</a>
     </div>
   </dialog>
+  <!-- Monthly aggregates from results/dispatch.csv: month, matched days, mean savings, days with higher cost. -->
+  <script type="application/json" id="dispatch-series">[["2024-01",30,4.21046,3],["2024-02",29,3.60309,6],["2024-03",31,3.08021,9],["2024-04",27,3.81563,6],["2024-05",31,0.8097,11],["2024-06",29,0.92019,10],["2024-07",31,1.62259,6],["2024-08",31,2.89371,2],["2024-09",30,1.85222,9],["2024-10",27,2.45137,2],["2024-11",29,3.78008,3],["2024-12",31,3.44324,5],["2025-01",31,3.70175,2],["2025-02",25,6.74567,0],["2025-03",29,3.33487,4],["2025-04",29,4.37195,2],["2025-05",29,3.66011,1],["2025-06",30,1.04908,12],["2025-07",31,0.90998,13],["2025-08",30,1.24909,9],["2025-09",27,1.56181,11],["2025-10",28,1.60413,6],["2025-11",25,4.23625,3],["2025-12",31,4.29897,2],["2026-01",31,6.54728,0],["2026-02",28,6.34691,0],["2026-03",27,6.44146,1],["2026-04",30,7.15152,2],["2026-05",27,5.80406,1],["2026-06",28,2.83619,3],["2026-07",31,2.56025,6],["2026-08",31,1.01993,15],["2026-09",29,3.36146,2]]</script>
   <footer id="contact" class="wrap">
     <div class="contact">
       <div>
         <h2>Get in touch</h2>
-        <p>I welcome questions about my work and ideas for collaboration.</p>
+        <p>I’m happy to discuss a result, a question about the code, or a possible collaboration.</p>
       </div>
       <div class="address">
         <a href="mailto:louang.620@gmail.com">louang.620@gmail.com</a>
@@ -207,5 +307,6 @@
       <a href="#top">Back to top <svg aria-hidden="true" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </div>
   </footer>
+  <div class="notice" role="status" aria-live="polite"></div>
 </body>
 </html>
